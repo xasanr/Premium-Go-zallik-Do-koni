@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Premium Beauty Shop</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#fde2e4,#fff0f6,#fce7f3);
+ color:#333;
+ perspective:1400px;
+ overflow-x:hidden;
+}
+
+/* LOADER */
+#loader{
+ position:fixed;
+ inset:0;
+ background:linear-gradient(135deg,#ff5f9e,#ff85c2);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#fff;
+ font-size:40px;
+ z-index:999;
+ animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+ 0%{transform:scale(1)}
+ 50%{transform:scale(1.1)}
+ 100%{transform:scale(1)}
+}
+
+/* HEADER */
+header{
+ padding:60px 20px;
+ text-align:center;
+ color:#fff;
+ background:linear-gradient(135deg,#ff5f9e,#ff85c2);
+ box-shadow:0 30px 60px rgba(0,0,0,.4);
+ animation:slideDown 1s;
+}
+@keyframes slideDown{
+ from{transform:translateY(-80px);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+header h1{
+ font-size:42px;
+ letter-spacing:2px;
+}
+header p{
+ margin-top:15px;
+ font-size:18px;
+}
+
+/* LANG */
+.lang{
+ position:absolute;
+ top:20px;
+ right:20px;
+}
+.lang button{
+ background:#fff;
+ border:none;
+ padding:8px 14px;
+ margin-left:6px;
+ border-radius:20px;
+ cursor:pointer;
+}
+
+/* NAV */
+nav{
+ display:flex;
+ background:#fff;
+ position:sticky;
+ top:0;
+ z-index:10;
+ box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+nav button{
+ flex:1;
+ padding:18px;
+ border:none;
+ background:none;
+ cursor:pointer;
+ font-size:15px;
+ transition:.4s;
+}
+nav button:hover{
+ background:#ffe4ee;
+ transform:translateZ(15px);
+}
+
+/* CONTAINER */
+.container{
+ max-width:1400px;
+ margin:auto;
+ padding:50px 30px;
+}
+
+/* PAGE */
+.page{display:none;animation:fadeUp .8s}
+.page.active{display:block}
+@keyframes fadeUp{
+ from{opacity:0;transform:translateY(50px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+/* GRID */
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:35px;
+}
+
+/* CARD */
+.card{
+ background:#fff;
+ border-radius:25px;
+ padding:20px;
+ box-shadow:0 25px 50px rgba(0,0,0,.25);
+ transform-style:preserve-3d;
+ transition:.5s;
+}
+.card:hover{
+ transform:rotateX(6deg) rotateY(-6deg) translateY(-15px);
+}
+.img{
+ height:240px;
+ background:linear-gradient(135deg,#ffd6e0,#fff0f6);
+ border-radius:18px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:70px;
+ transform:translateZ(35px);
+}
+.title{
+ font-size:20px;
+ font-weight:bold;
+ margin-top:15px;
+ transform:translateZ(25px);
+}
+.price{
+ color:#ff4f81;
+ margin:10px 0;
+ transform:translateZ(20px);
+}
+.btn{
+ background:linear-gradient(135deg,#ff5f9e,#ff85c2);
+ border:none;
+ color:#fff;
+ padding:14px 24px;
+ border-radius:30px;
+ cursor:pointer;
+ box-shadow:0 10px 25px rgba(0,0,0,.3);
+ transform:translateZ(30px);
+}
+.btn:hover{opacity:.9}
+
+/* CART */
+.cart{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ background:#ff5f9e;
+ color:#fff;
+ padding:18px 30px;
+ border-radius:50px;
+ box-shadow:0 20px 40px rgba(0,0,0,.4);
+ animation:float 2s infinite;
+}
+@keyframes float{
+ 0%{transform:translateY(0)}
+ 50%{transform:translateY(-8px)}
+ 100%{transform:translateY(0)}
+}
+
+/* FORM */
+form{
+ max-width:520px;
+ background:#fff;
+ padding:35px;
+ border-radius:25px;
+ box-shadow:0 25px 60px rgba(0,0,0,.3);
+}
+form input,form select{
+ width:100%;
+ padding:14px;
+ margin:12px 0;
+ border-radius:12px;
+ border:1px solid #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">✨ Beauty ✨</div>
+
+<header>
+ <div class="lang">
+  <button onclick="setLang('uz')">UZ</button>
+  <button onclick="setLang('ru')">RU</button>
+  <button onclick="setLang('en')">EN</button>
+ </div>
+ <h1 id="title">Premium Go‘zallik Do‘koni</h1>
+ <p id="subtitle">Sifat va nafislik bir joyda</p>
+</header>
+
+<nav>
+ <button onclick="openPage(0)" id="m1">Bosh sahifa</button>
+ <button onclick="openPage(1)" id="m2">Mahsulotlar</button>
+ <button onclick="openPage(2)" id="m3">Savat</button>
+ <button onclick="openPage(3)" id="m4">Buyurtma</button>
+ <button onclick="openPage(4)" id="m5">To‘lov</button>
+</nav>
+
+<div class="container">
+<div class="page active">
+ <h2 id="homeText">✨ Go‘zallikning yangi darajasi</h2>
+</div>
+
+<div class="page">
+ <div class="grid" id="products"></div>
+</div>
+
+<div class="page">
+ <h2>🛒 <span id="cartText">Savat</span></h2>
+ <p><b id="total">0</b> so‘m</p>
+</div>
+
+<div class="page">
+ <h2 id="orderText">📦 Buyurtma</h2>
+ <form onsubmit="order();return false;">
+  <input placeholder="Ism">
+  <input placeholder="Telefon">
+  <input placeholder="Manzil">
+  <button class="btn">Yuborish</button>
+ </form>
+</div>
+
+<div class="page">
+ <h2 id="payText">💳 To‘lov</h2>
+ <form>
+  <select>
+   <option>Click</option>
+   <option>Payme</option>
+   <option>Naqd</option>
+  </select>
+  <button class="btn" onclick="alert('Demo to‘lov')">To‘lash</button>
+ </form>
+</div>
+
+</div>
+
+<div class="cart">🛒 <span id="count">0</span> | <span id="sum">0</span></div>
+
+<script>
+// LOADER
+setTimeout(function(){
+ document.getElementById("loader").style.display="none";
+},2000);
+
+// PAGE
+var pages=document.getElementsByClassName("page");
+function openPage(i){
+ for(var j=0;j<pages.length;j++) pages[j].className="page";
+ pages[i].className="page active";
+}
+
+// PRODUCTS
+var box=document.getElementById("products");
+for(var i=1;i<=60;i++){
+ var d=document.createElement("div");
+ d.className="card";
+ d.innerHTML=
+  '<div class="img">💄</div>'+
+  '<div class="title">Beauty '+i+'</div>'+
+  '<div class="price">150 000 so‘m</div>'+
+  '<button class="btn" onclick="add(150000)">Savatga</button>';
+ box.appendChild(d);
+}
+
+// CART
+var count=0,sum=0;
+function add(p){
+ count++; sum+=p;
+ document.getElementById("count").innerHTML=count;
+ document.getElementById("sum").innerHTML=sum;
+ document.getElementById("total").innerHTML=sum;
+}
+
+// LANG
+function setLang(l){
+ if(l=="uz"){
+  title.innerHTML="Premium Go‘zallik Do‘koni";
+  subtitle.innerHTML="Sifat va nafislik bir joyda";
+ }
+ if(l=="ru"){
+  title.innerHTML="Премиальный магазин красоты";
+  subtitle.innerHTML="Качество и стиль";
+ }
+ if(l=="en"){
+  title.innerHTML="Premium Beauty Store";
+  subtitle.innerHTML="Quality & elegance together";
+ }
+}
+
+function order(){
+ alert("Buyurtma qabul qilindi!");
+}
+</script>
+
+</body>
+</html>
